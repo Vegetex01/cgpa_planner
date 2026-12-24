@@ -1,0 +1,1179 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'database.dart';
+
+// ignore_for_file: type=lint
+class $SemesterRowsTable extends SemesterRows
+    with TableInfo<$SemesterRowsTable, SemesterRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SemesterRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, name];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'semester_rows';
+  @override
+  VerificationContext validateIntegrity(Insertable<SemesterRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SemesterRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SemesterRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+    );
+  }
+
+  @override
+  $SemesterRowsTable createAlias(String alias) {
+    return $SemesterRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SemesterRow extends DataClass implements Insertable<SemesterRow> {
+  final int id;
+  final String name;
+  const SemesterRow({required this.id, required this.name});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    return map;
+  }
+
+  SemesterRowsCompanion toCompanion(bool nullToAbsent) {
+    return SemesterRowsCompanion(
+      id: Value(id),
+      name: Value(name),
+    );
+  }
+
+  factory SemesterRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SemesterRow(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+    };
+  }
+
+  SemesterRow copyWith({int? id, String? name}) => SemesterRow(
+        id: id ?? this.id,
+        name: name ?? this.name,
+      );
+  SemesterRow copyWithCompanion(SemesterRowsCompanion data) {
+    return SemesterRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SemesterRow(')
+          ..write('id: $id, ')
+          ..write('name: $name')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SemesterRow && other.id == this.id && other.name == this.name);
+}
+
+class SemesterRowsCompanion extends UpdateCompanion<SemesterRow> {
+  final Value<int> id;
+  final Value<String> name;
+  const SemesterRowsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+  });
+  SemesterRowsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+  }) : name = Value(name);
+  static Insertable<SemesterRow> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+    });
+  }
+
+  SemesterRowsCompanion copyWith({Value<int>? id, Value<String>? name}) {
+    return SemesterRowsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SemesterRowsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CourseRowsTable extends CourseRows
+    with TableInfo<$CourseRowsTable, CourseRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CourseRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _semesterIdMeta =
+      const VerificationMeta('semesterId');
+  @override
+  late final GeneratedColumn<int> semesterId = GeneratedColumn<int>(
+      'semester_id', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+      'code', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _unitsMeta = const VerificationMeta('units');
+  @override
+  late final GeneratedColumn<int> units = GeneratedColumn<int>(
+      'units', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _caMeta = const VerificationMeta('ca');
+  @override
+  late final GeneratedColumn<double> ca = GeneratedColumn<double>(
+      'ca', aliasedName, true,
+      type: DriftSqlType.double, requiredDuringInsert: false);
+  static const VerificationMeta _examMeta = const VerificationMeta('exam');
+  @override
+  late final GeneratedColumn<double> exam = GeneratedColumn<double>(
+      'exam', aliasedName, true,
+      type: DriftSqlType.double, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, semesterId, code, title, units, ca, exam];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'course_rows';
+  @override
+  VerificationContext validateIntegrity(Insertable<CourseRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('semester_id')) {
+      context.handle(
+          _semesterIdMeta,
+          semesterId.isAcceptableOrUnknown(
+              data['semester_id']!, _semesterIdMeta));
+    } else if (isInserting) {
+      context.missing(_semesterIdMeta);
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+          _codeMeta, code.isAcceptableOrUnknown(data['code']!, _codeMeta));
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('units')) {
+      context.handle(
+          _unitsMeta, units.isAcceptableOrUnknown(data['units']!, _unitsMeta));
+    } else if (isInserting) {
+      context.missing(_unitsMeta);
+    }
+    if (data.containsKey('ca')) {
+      context.handle(_caMeta, ca.isAcceptableOrUnknown(data['ca']!, _caMeta));
+    }
+    if (data.containsKey('exam')) {
+      context.handle(
+          _examMeta, exam.isAcceptableOrUnknown(data['exam']!, _examMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CourseRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CourseRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      semesterId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}semester_id'])!,
+      code: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}code'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      units: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}units'])!,
+      ca: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}ca']),
+      exam: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}exam']),
+    );
+  }
+
+  @override
+  $CourseRowsTable createAlias(String alias) {
+    return $CourseRowsTable(attachedDatabase, alias);
+  }
+}
+
+class CourseRow extends DataClass implements Insertable<CourseRow> {
+  final int id;
+  final int semesterId;
+  final String code;
+  final String title;
+  final int units;
+  final double? ca;
+  final double? exam;
+  const CourseRow(
+      {required this.id,
+      required this.semesterId,
+      required this.code,
+      required this.title,
+      required this.units,
+      this.ca,
+      this.exam});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['semester_id'] = Variable<int>(semesterId);
+    map['code'] = Variable<String>(code);
+    map['title'] = Variable<String>(title);
+    map['units'] = Variable<int>(units);
+    if (!nullToAbsent || ca != null) {
+      map['ca'] = Variable<double>(ca);
+    }
+    if (!nullToAbsent || exam != null) {
+      map['exam'] = Variable<double>(exam);
+    }
+    return map;
+  }
+
+  CourseRowsCompanion toCompanion(bool nullToAbsent) {
+    return CourseRowsCompanion(
+      id: Value(id),
+      semesterId: Value(semesterId),
+      code: Value(code),
+      title: Value(title),
+      units: Value(units),
+      ca: ca == null && nullToAbsent ? const Value.absent() : Value(ca),
+      exam: exam == null && nullToAbsent ? const Value.absent() : Value(exam),
+    );
+  }
+
+  factory CourseRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CourseRow(
+      id: serializer.fromJson<int>(json['id']),
+      semesterId: serializer.fromJson<int>(json['semesterId']),
+      code: serializer.fromJson<String>(json['code']),
+      title: serializer.fromJson<String>(json['title']),
+      units: serializer.fromJson<int>(json['units']),
+      ca: serializer.fromJson<double?>(json['ca']),
+      exam: serializer.fromJson<double?>(json['exam']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'semesterId': serializer.toJson<int>(semesterId),
+      'code': serializer.toJson<String>(code),
+      'title': serializer.toJson<String>(title),
+      'units': serializer.toJson<int>(units),
+      'ca': serializer.toJson<double?>(ca),
+      'exam': serializer.toJson<double?>(exam),
+    };
+  }
+
+  CourseRow copyWith(
+          {int? id,
+          int? semesterId,
+          String? code,
+          String? title,
+          int? units,
+          Value<double?> ca = const Value.absent(),
+          Value<double?> exam = const Value.absent()}) =>
+      CourseRow(
+        id: id ?? this.id,
+        semesterId: semesterId ?? this.semesterId,
+        code: code ?? this.code,
+        title: title ?? this.title,
+        units: units ?? this.units,
+        ca: ca.present ? ca.value : this.ca,
+        exam: exam.present ? exam.value : this.exam,
+      );
+  CourseRow copyWithCompanion(CourseRowsCompanion data) {
+    return CourseRow(
+      id: data.id.present ? data.id.value : this.id,
+      semesterId:
+          data.semesterId.present ? data.semesterId.value : this.semesterId,
+      code: data.code.present ? data.code.value : this.code,
+      title: data.title.present ? data.title.value : this.title,
+      units: data.units.present ? data.units.value : this.units,
+      ca: data.ca.present ? data.ca.value : this.ca,
+      exam: data.exam.present ? data.exam.value : this.exam,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CourseRow(')
+          ..write('id: $id, ')
+          ..write('semesterId: $semesterId, ')
+          ..write('code: $code, ')
+          ..write('title: $title, ')
+          ..write('units: $units, ')
+          ..write('ca: $ca, ')
+          ..write('exam: $exam')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, semesterId, code, title, units, ca, exam);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CourseRow &&
+          other.id == this.id &&
+          other.semesterId == this.semesterId &&
+          other.code == this.code &&
+          other.title == this.title &&
+          other.units == this.units &&
+          other.ca == this.ca &&
+          other.exam == this.exam);
+}
+
+class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
+  final Value<int> id;
+  final Value<int> semesterId;
+  final Value<String> code;
+  final Value<String> title;
+  final Value<int> units;
+  final Value<double?> ca;
+  final Value<double?> exam;
+  const CourseRowsCompanion({
+    this.id = const Value.absent(),
+    this.semesterId = const Value.absent(),
+    this.code = const Value.absent(),
+    this.title = const Value.absent(),
+    this.units = const Value.absent(),
+    this.ca = const Value.absent(),
+    this.exam = const Value.absent(),
+  });
+  CourseRowsCompanion.insert({
+    this.id = const Value.absent(),
+    required int semesterId,
+    required String code,
+    required String title,
+    required int units,
+    this.ca = const Value.absent(),
+    this.exam = const Value.absent(),
+  })  : semesterId = Value(semesterId),
+        code = Value(code),
+        title = Value(title),
+        units = Value(units);
+  static Insertable<CourseRow> custom({
+    Expression<int>? id,
+    Expression<int>? semesterId,
+    Expression<String>? code,
+    Expression<String>? title,
+    Expression<int>? units,
+    Expression<double>? ca,
+    Expression<double>? exam,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (semesterId != null) 'semester_id': semesterId,
+      if (code != null) 'code': code,
+      if (title != null) 'title': title,
+      if (units != null) 'units': units,
+      if (ca != null) 'ca': ca,
+      if (exam != null) 'exam': exam,
+    });
+  }
+
+  CourseRowsCompanion copyWith(
+      {Value<int>? id,
+      Value<int>? semesterId,
+      Value<String>? code,
+      Value<String>? title,
+      Value<int>? units,
+      Value<double?>? ca,
+      Value<double?>? exam}) {
+    return CourseRowsCompanion(
+      id: id ?? this.id,
+      semesterId: semesterId ?? this.semesterId,
+      code: code ?? this.code,
+      title: title ?? this.title,
+      units: units ?? this.units,
+      ca: ca ?? this.ca,
+      exam: exam ?? this.exam,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (semesterId.present) {
+      map['semester_id'] = Variable<int>(semesterId.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (units.present) {
+      map['units'] = Variable<int>(units.value);
+    }
+    if (ca.present) {
+      map['ca'] = Variable<double>(ca.value);
+    }
+    if (exam.present) {
+      map['exam'] = Variable<double>(exam.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CourseRowsCompanion(')
+          ..write('id: $id, ')
+          ..write('semesterId: $semesterId, ')
+          ..write('code: $code, ')
+          ..write('title: $title, ')
+          ..write('units: $units, ')
+          ..write('ca: $ca, ')
+          ..write('exam: $exam')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PrefsTable extends Prefs with TableInfo<$PrefsTable, Pref> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PrefsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _policyMeta = const VerificationMeta('policy');
+  @override
+  late final GeneratedColumn<int> policy = GeneratedColumn<int>(
+      'policy', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, policy];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'prefs';
+  @override
+  VerificationContext validateIntegrity(Insertable<Pref> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('policy')) {
+      context.handle(_policyMeta,
+          policy.isAcceptableOrUnknown(data['policy']!, _policyMeta));
+    } else if (isInserting) {
+      context.missing(_policyMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Pref map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Pref(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      policy: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}policy'])!,
+    );
+  }
+
+  @override
+  $PrefsTable createAlias(String alias) {
+    return $PrefsTable(attachedDatabase, alias);
+  }
+}
+
+class Pref extends DataClass implements Insertable<Pref> {
+  final int id;
+  final int policy;
+  const Pref({required this.id, required this.policy});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['policy'] = Variable<int>(policy);
+    return map;
+  }
+
+  PrefsCompanion toCompanion(bool nullToAbsent) {
+    return PrefsCompanion(
+      id: Value(id),
+      policy: Value(policy),
+    );
+  }
+
+  factory Pref.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Pref(
+      id: serializer.fromJson<int>(json['id']),
+      policy: serializer.fromJson<int>(json['policy']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'policy': serializer.toJson<int>(policy),
+    };
+  }
+
+  Pref copyWith({int? id, int? policy}) => Pref(
+        id: id ?? this.id,
+        policy: policy ?? this.policy,
+      );
+  Pref copyWithCompanion(PrefsCompanion data) {
+    return Pref(
+      id: data.id.present ? data.id.value : this.id,
+      policy: data.policy.present ? data.policy.value : this.policy,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Pref(')
+          ..write('id: $id, ')
+          ..write('policy: $policy')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, policy);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Pref && other.id == this.id && other.policy == this.policy);
+}
+
+class PrefsCompanion extends UpdateCompanion<Pref> {
+  final Value<int> id;
+  final Value<int> policy;
+  const PrefsCompanion({
+    this.id = const Value.absent(),
+    this.policy = const Value.absent(),
+  });
+  PrefsCompanion.insert({
+    this.id = const Value.absent(),
+    required int policy,
+  }) : policy = Value(policy);
+  static Insertable<Pref> custom({
+    Expression<int>? id,
+    Expression<int>? policy,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (policy != null) 'policy': policy,
+    });
+  }
+
+  PrefsCompanion copyWith({Value<int>? id, Value<int>? policy}) {
+    return PrefsCompanion(
+      id: id ?? this.id,
+      policy: policy ?? this.policy,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (policy.present) {
+      map['policy'] = Variable<int>(policy.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PrefsCompanion(')
+          ..write('id: $id, ')
+          ..write('policy: $policy')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $SemesterRowsTable semesterRows = $SemesterRowsTable(this);
+  late final $CourseRowsTable courseRows = $CourseRowsTable(this);
+  late final $PrefsTable prefs = $PrefsTable(this);
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities =>
+      [semesterRows, courseRows, prefs];
+}
+
+typedef $$SemesterRowsTableCreateCompanionBuilder = SemesterRowsCompanion
+    Function({
+  Value<int> id,
+  required String name,
+});
+typedef $$SemesterRowsTableUpdateCompanionBuilder = SemesterRowsCompanion
+    Function({
+  Value<int> id,
+  Value<String> name,
+});
+
+class $$SemesterRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $SemesterRowsTable> {
+  $$SemesterRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnFilters(column));
+}
+
+class $$SemesterRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SemesterRowsTable> {
+  $$SemesterRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnOrderings(column));
+}
+
+class $$SemesterRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SemesterRowsTable> {
+  $$SemesterRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+}
+
+class $$SemesterRowsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $SemesterRowsTable,
+    SemesterRow,
+    $$SemesterRowsTableFilterComposer,
+    $$SemesterRowsTableOrderingComposer,
+    $$SemesterRowsTableAnnotationComposer,
+    $$SemesterRowsTableCreateCompanionBuilder,
+    $$SemesterRowsTableUpdateCompanionBuilder,
+    (
+      SemesterRow,
+      BaseReferences<_$AppDatabase, $SemesterRowsTable, SemesterRow>
+    ),
+    SemesterRow,
+    PrefetchHooks Function()> {
+  $$SemesterRowsTableTableManager(_$AppDatabase db, $SemesterRowsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SemesterRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SemesterRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SemesterRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> name = const Value.absent(),
+          }) =>
+              SemesterRowsCompanion(
+            id: id,
+            name: name,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String name,
+          }) =>
+              SemesterRowsCompanion.insert(
+            id: id,
+            name: name,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$SemesterRowsTable, SemesterRow>(table),
+                    BaseReferences<_$AppDatabase, $SemesterRowsTable,
+                        SemesterRow>(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$SemesterRowsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $SemesterRowsTable,
+    SemesterRow,
+    $$SemesterRowsTableFilterComposer,
+    $$SemesterRowsTableOrderingComposer,
+    $$SemesterRowsTableAnnotationComposer,
+    $$SemesterRowsTableCreateCompanionBuilder,
+    $$SemesterRowsTableUpdateCompanionBuilder,
+    (
+      SemesterRow,
+      BaseReferences<_$AppDatabase, $SemesterRowsTable, SemesterRow>
+    ),
+    SemesterRow,
+    PrefetchHooks Function()>;
+typedef $$CourseRowsTableCreateCompanionBuilder = CourseRowsCompanion Function({
+  Value<int> id,
+  required int semesterId,
+  required String code,
+  required String title,
+  required int units,
+  Value<double?> ca,
+  Value<double?> exam,
+});
+typedef $$CourseRowsTableUpdateCompanionBuilder = CourseRowsCompanion Function({
+  Value<int> id,
+  Value<int> semesterId,
+  Value<String> code,
+  Value<String> title,
+  Value<int> units,
+  Value<double?> ca,
+  Value<double?> exam,
+});
+
+class $$CourseRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $CourseRowsTable> {
+  $$CourseRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get semesterId => $composableBuilder(
+      column: $table.semesterId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get code => $composableBuilder(
+      column: $table.code, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get units => $composableBuilder(
+      column: $table.units, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get ca => $composableBuilder(
+      column: $table.ca, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get exam => $composableBuilder(
+      column: $table.exam, builder: (column) => ColumnFilters(column));
+}
+
+class $$CourseRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CourseRowsTable> {
+  $$CourseRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get semesterId => $composableBuilder(
+      column: $table.semesterId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get code => $composableBuilder(
+      column: $table.code, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get units => $composableBuilder(
+      column: $table.units, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get ca => $composableBuilder(
+      column: $table.ca, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get exam => $composableBuilder(
+      column: $table.exam, builder: (column) => ColumnOrderings(column));
+}
+
+class $$CourseRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CourseRowsTable> {
+  $$CourseRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get semesterId => $composableBuilder(
+      column: $table.semesterId, builder: (column) => column);
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get units =>
+      $composableBuilder(column: $table.units, builder: (column) => column);
+
+  GeneratedColumn<double> get ca =>
+      $composableBuilder(column: $table.ca, builder: (column) => column);
+
+  GeneratedColumn<double> get exam =>
+      $composableBuilder(column: $table.exam, builder: (column) => column);
+}
+
+class $$CourseRowsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $CourseRowsTable,
+    CourseRow,
+    $$CourseRowsTableFilterComposer,
+    $$CourseRowsTableOrderingComposer,
+    $$CourseRowsTableAnnotationComposer,
+    $$CourseRowsTableCreateCompanionBuilder,
+    $$CourseRowsTableUpdateCompanionBuilder,
+    (CourseRow, BaseReferences<_$AppDatabase, $CourseRowsTable, CourseRow>),
+    CourseRow,
+    PrefetchHooks Function()> {
+  $$CourseRowsTableTableManager(_$AppDatabase db, $CourseRowsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CourseRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CourseRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CourseRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> semesterId = const Value.absent(),
+            Value<String> code = const Value.absent(),
+            Value<String> title = const Value.absent(),
+            Value<int> units = const Value.absent(),
+            Value<double?> ca = const Value.absent(),
+            Value<double?> exam = const Value.absent(),
+          }) =>
+              CourseRowsCompanion(
+            id: id,
+            semesterId: semesterId,
+            code: code,
+            title: title,
+            units: units,
+            ca: ca,
+            exam: exam,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int semesterId,
+            required String code,
+            required String title,
+            required int units,
+            Value<double?> ca = const Value.absent(),
+            Value<double?> exam = const Value.absent(),
+          }) =>
+              CourseRowsCompanion.insert(
+            id: id,
+            semesterId: semesterId,
+            code: code,
+            title: title,
+            units: units,
+            ca: ca,
+            exam: exam,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$CourseRowsTable, CourseRow>(table),
+                    BaseReferences<_$AppDatabase, $CourseRowsTable, CourseRow>(
+                        db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$CourseRowsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $CourseRowsTable,
+    CourseRow,
+    $$CourseRowsTableFilterComposer,
+    $$CourseRowsTableOrderingComposer,
+    $$CourseRowsTableAnnotationComposer,
+    $$CourseRowsTableCreateCompanionBuilder,
+    $$CourseRowsTableUpdateCompanionBuilder,
+    (CourseRow, BaseReferences<_$AppDatabase, $CourseRowsTable, CourseRow>),
+    CourseRow,
+    PrefetchHooks Function()>;
+typedef $$PrefsTableCreateCompanionBuilder = PrefsCompanion Function({
+  Value<int> id,
+  required int policy,
+});
+typedef $$PrefsTableUpdateCompanionBuilder = PrefsCompanion Function({
+  Value<int> id,
+  Value<int> policy,
+});
+
+class $$PrefsTableFilterComposer extends Composer<_$AppDatabase, $PrefsTable> {
+  $$PrefsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get policy => $composableBuilder(
+      column: $table.policy, builder: (column) => ColumnFilters(column));
+}
+
+class $$PrefsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PrefsTable> {
+  $$PrefsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get policy => $composableBuilder(
+      column: $table.policy, builder: (column) => ColumnOrderings(column));
+}
+
+class $$PrefsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PrefsTable> {
+  $$PrefsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get policy =>
+      $composableBuilder(column: $table.policy, builder: (column) => column);
+}
+
+class $$PrefsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PrefsTable,
+    Pref,
+    $$PrefsTableFilterComposer,
+    $$PrefsTableOrderingComposer,
+    $$PrefsTableAnnotationComposer,
+    $$PrefsTableCreateCompanionBuilder,
+    $$PrefsTableUpdateCompanionBuilder,
+    (Pref, BaseReferences<_$AppDatabase, $PrefsTable, Pref>),
+    Pref,
+    PrefetchHooks Function()> {
+  $$PrefsTableTableManager(_$AppDatabase db, $PrefsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PrefsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PrefsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PrefsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> policy = const Value.absent(),
+          }) =>
+              PrefsCompanion(
+            id: id,
+            policy: policy,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int policy,
+          }) =>
+              PrefsCompanion.insert(
+            id: id,
+            policy: policy,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PrefsTable, Pref>(table),
+                    BaseReferences<_$AppDatabase, $PrefsTable, Pref>(
+                        db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$PrefsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PrefsTable,
+    Pref,
+    $$PrefsTableFilterComposer,
+    $$PrefsTableOrderingComposer,
+    $$PrefsTableAnnotationComposer,
+    $$PrefsTableCreateCompanionBuilder,
+    $$PrefsTableUpdateCompanionBuilder,
+    (Pref, BaseReferences<_$AppDatabase, $PrefsTable, Pref>),
+    Pref,
+    PrefetchHooks Function()>;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$SemesterRowsTableTableManager get semesterRows =>
+      $$SemesterRowsTableTableManager(_db, _db.semesterRows);
+  $$CourseRowsTableTableManager get courseRows =>
+      $$CourseRowsTableTableManager(_db, _db.courseRows);
+  $$PrefsTableTableManager get prefs =>
+      $$PrefsTableTableManager(_db, _db.prefs);
+}

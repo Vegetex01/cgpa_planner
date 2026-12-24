@@ -1,13 +1,29 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/database/database.dart';
 import '../domain/gpa.dart';
 
-final recordsProvider = NotifierProvider<Records, List<Semester>>(Records.new);
-final policyProvider = StateProvider((_) => RepeatPolicy.countAll);
+/// Null means nothing is saved (used by widget tests).
+final databaseProvider = Provider<AppDatabase?>((_) => null);
+final initialRecordsProvider = Provider<List<Semester>>((_) => const []);
+final initialPolicyProvider = Provider((_) => RepeatPolicy.countAll);
 
-/// Held in memory until the Drift database arrives in phase 2.
+final recordsProvider = NotifierProvider<Records, List<Semester>>(Records.new);
+
+final policyProvider = StateProvider<RepeatPolicy>((ref) {
+  ref.listenSelf((previous, next) {
+    if (previous != null) ref.read(databaseProvider)?.savePolicy(next);
+  });
+  return ref.read(initialPolicyProvider);
+});
+
 class Records extends Notifier<List<Semester>> {
   @override
-  List<Semester> build() => const [];
+  List<Semester> build() {
+    ref.listenSelf((previous, next) {
+      if (previous != null) ref.read(databaseProvider)?.save(next);
+    });
+    return ref.read(initialRecordsProvider);
+  }
 
   void addSemester(String name) => state = [...state, Semester(name)];
 

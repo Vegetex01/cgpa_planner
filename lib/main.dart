@@ -1,5 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/app.dart';
+import 'core/database/database.dart';
+import 'features/calculator/application/records.dart';
 
-void main() => runApp(const ProviderScope(child: CgpaApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final db = AppDatabase();
+  final records = await db.load();
+  final policy = await db.loadPolicy();
+  runApp(ProviderScope(
+    overrides: [
+      databaseProvider.overrideWithValue(db),
+      initialRecordsProvider.overrideWithValue(records),
+      initialPolicyProvider.overrideWithValue(policy),
+    ],
+    child: const CgpaApp(),
+  ));
+}
