@@ -22,6 +22,7 @@ class CourseRows extends Table {
   IntColumn get units => integer()();
   RealColumn get ca => real().nullable()();
   RealColumn get exam => real().nullable()();
+  BoolColumn get elective => boolean().withDefault(const Constant(false))();
 }
 
 @DataClassName('Pref')
@@ -52,12 +53,13 @@ class AppDatabase extends _$AppDatabase {
         ));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
           if (from < 2) await m.createTable(gradeRows);
+          if (from < 3) await m.addColumn(courseRows, courseRows.elective);
         },
       );
 
@@ -83,7 +85,7 @@ class AppDatabase extends _$AppDatabase {
       for (final s in semesters)
         Semester(s.name, [
           for (final c in courses.where((c) => c.semesterId == s.id))
-            Course(code: c.code, title: c.title, units: c.units, ca: c.ca, exam: c.exam),
+            Course(code: c.code, title: c.title, units: c.units, ca: c.ca, exam: c.exam, elective: c.elective),
         ]),
     ];
   }
@@ -102,6 +104,7 @@ class AppDatabase extends _$AppDatabase {
               units: c.units,
               ca: Value(c.ca),
               exam: Value(c.exam),
+              elective: Value(c.elective),
             ));
           }
         }

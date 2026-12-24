@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../application/records.dart';
 import '../domain/gpa.dart';
+import 'courses_screen.dart';
 
 String show(double? v) => v?.toStringAsFixed(2) ?? '–';
 
@@ -30,7 +31,14 @@ class CalculatorScreen extends ConsumerWidget {
     final years = yearlyGpa(semesters, scale);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Calculator')),
+      appBar: AppBar(title: const Text('Calculator'), actions: [
+        IconButton(
+          tooltip: 'Search courses',
+          icon: const Icon(Icons.search),
+          onPressed: () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const CoursesScreen())),
+        ),
+      ]),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => records.addSemester('Semester ${semesters.length + 1}'),
         icon: const Icon(Icons.add),
@@ -94,6 +102,7 @@ class CalculatorScreen extends ConsumerWidget {
       'Exam score': old?.exam?.toString() ?? '',
     };
     String? error;
+    var elective = old?.elective ?? false;
     final course = await showDialog<Course>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -107,6 +116,11 @@ class CalculatorScreen extends ConsumerWidget {
                   decoration: InputDecoration(labelText: k),
                   onChanged: (v) => values[k] = v.trim(),
                 ),
+              SwitchListTile(
+                title: const Text('Elective'),
+                value: elective,
+                onChanged: (v) => setState(() => elective = v),
+              ),
               if (error != null)
                 Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ]),
@@ -122,6 +136,7 @@ class CalculatorScreen extends ConsumerWidget {
                   units: int.tryParse(values['Credit units']!) ?? 0,
                   ca: double.tryParse(ca),
                   exam: double.tryParse(exam),
+                  elective: elective,
                 );
                 final bad = (ca.isNotEmpty && c.ca == null) || (exam.isNotEmpty && c.exam == null);
                 final others = [...semester.courses];

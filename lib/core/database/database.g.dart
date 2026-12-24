@@ -222,9 +222,19 @@ class $CourseRowsTable extends CourseRows
   late final GeneratedColumn<double> exam = GeneratedColumn<double>(
       'exam', aliasedName, true,
       type: DriftSqlType.double, requiredDuringInsert: false);
+  static const VerificationMeta _electiveMeta =
+      const VerificationMeta('elective');
+  @override
+  late final GeneratedColumn<bool> elective = GeneratedColumn<bool>(
+      'elective', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("elective" IN (0, 1))'),
+      defaultValue: const Constant(false));
   @override
   List<GeneratedColumn> get $columns =>
-      [id, semesterId, code, title, units, ca, exam];
+      [id, semesterId, code, title, units, ca, exam, elective];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -271,6 +281,10 @@ class $CourseRowsTable extends CourseRows
       context.handle(
           _examMeta, exam.isAcceptableOrUnknown(data['exam']!, _examMeta));
     }
+    if (data.containsKey('elective')) {
+      context.handle(_electiveMeta,
+          elective.isAcceptableOrUnknown(data['elective']!, _electiveMeta));
+    }
     return context;
   }
 
@@ -294,6 +308,8 @@ class $CourseRowsTable extends CourseRows
           .read(DriftSqlType.double, data['${effectivePrefix}ca']),
       exam: attachedDatabase.typeMapping
           .read(DriftSqlType.double, data['${effectivePrefix}exam']),
+      elective: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}elective'])!,
     );
   }
 
@@ -311,6 +327,7 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
   final int units;
   final double? ca;
   final double? exam;
+  final bool elective;
   const CourseRow(
       {required this.id,
       required this.semesterId,
@@ -318,7 +335,8 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
       required this.title,
       required this.units,
       this.ca,
-      this.exam});
+      this.exam,
+      required this.elective});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -333,6 +351,7 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
     if (!nullToAbsent || exam != null) {
       map['exam'] = Variable<double>(exam);
     }
+    map['elective'] = Variable<bool>(elective);
     return map;
   }
 
@@ -345,6 +364,7 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
       units: Value(units),
       ca: ca == null && nullToAbsent ? const Value.absent() : Value(ca),
       exam: exam == null && nullToAbsent ? const Value.absent() : Value(exam),
+      elective: Value(elective),
     );
   }
 
@@ -359,6 +379,7 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
       units: serializer.fromJson<int>(json['units']),
       ca: serializer.fromJson<double?>(json['ca']),
       exam: serializer.fromJson<double?>(json['exam']),
+      elective: serializer.fromJson<bool>(json['elective']),
     );
   }
   @override
@@ -372,6 +393,7 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
       'units': serializer.toJson<int>(units),
       'ca': serializer.toJson<double?>(ca),
       'exam': serializer.toJson<double?>(exam),
+      'elective': serializer.toJson<bool>(elective),
     };
   }
 
@@ -382,7 +404,8 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
           String? title,
           int? units,
           Value<double?> ca = const Value.absent(),
-          Value<double?> exam = const Value.absent()}) =>
+          Value<double?> exam = const Value.absent(),
+          bool? elective}) =>
       CourseRow(
         id: id ?? this.id,
         semesterId: semesterId ?? this.semesterId,
@@ -391,6 +414,7 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
         units: units ?? this.units,
         ca: ca.present ? ca.value : this.ca,
         exam: exam.present ? exam.value : this.exam,
+        elective: elective ?? this.elective,
       );
   CourseRow copyWithCompanion(CourseRowsCompanion data) {
     return CourseRow(
@@ -402,6 +426,7 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
       units: data.units.present ? data.units.value : this.units,
       ca: data.ca.present ? data.ca.value : this.ca,
       exam: data.exam.present ? data.exam.value : this.exam,
+      elective: data.elective.present ? data.elective.value : this.elective,
     );
   }
 
@@ -414,13 +439,15 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
           ..write('title: $title, ')
           ..write('units: $units, ')
           ..write('ca: $ca, ')
-          ..write('exam: $exam')
+          ..write('exam: $exam, ')
+          ..write('elective: $elective')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, semesterId, code, title, units, ca, exam);
+  int get hashCode =>
+      Object.hash(id, semesterId, code, title, units, ca, exam, elective);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -431,7 +458,8 @@ class CourseRow extends DataClass implements Insertable<CourseRow> {
           other.title == this.title &&
           other.units == this.units &&
           other.ca == this.ca &&
-          other.exam == this.exam);
+          other.exam == this.exam &&
+          other.elective == this.elective);
 }
 
 class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
@@ -442,6 +470,7 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
   final Value<int> units;
   final Value<double?> ca;
   final Value<double?> exam;
+  final Value<bool> elective;
   const CourseRowsCompanion({
     this.id = const Value.absent(),
     this.semesterId = const Value.absent(),
@@ -450,6 +479,7 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
     this.units = const Value.absent(),
     this.ca = const Value.absent(),
     this.exam = const Value.absent(),
+    this.elective = const Value.absent(),
   });
   CourseRowsCompanion.insert({
     this.id = const Value.absent(),
@@ -459,6 +489,7 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
     required int units,
     this.ca = const Value.absent(),
     this.exam = const Value.absent(),
+    this.elective = const Value.absent(),
   })  : semesterId = Value(semesterId),
         code = Value(code),
         title = Value(title),
@@ -471,6 +502,7 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
     Expression<int>? units,
     Expression<double>? ca,
     Expression<double>? exam,
+    Expression<bool>? elective,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -480,6 +512,7 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
       if (units != null) 'units': units,
       if (ca != null) 'ca': ca,
       if (exam != null) 'exam': exam,
+      if (elective != null) 'elective': elective,
     });
   }
 
@@ -490,7 +523,8 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
       Value<String>? title,
       Value<int>? units,
       Value<double?>? ca,
-      Value<double?>? exam}) {
+      Value<double?>? exam,
+      Value<bool>? elective}) {
     return CourseRowsCompanion(
       id: id ?? this.id,
       semesterId: semesterId ?? this.semesterId,
@@ -499,6 +533,7 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
       units: units ?? this.units,
       ca: ca ?? this.ca,
       exam: exam ?? this.exam,
+      elective: elective ?? this.elective,
     );
   }
 
@@ -526,6 +561,9 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
     if (exam.present) {
       map['exam'] = Variable<double>(exam.value);
     }
+    if (elective.present) {
+      map['elective'] = Variable<bool>(elective.value);
+    }
     return map;
   }
 
@@ -538,7 +576,8 @@ class CourseRowsCompanion extends UpdateCompanion<CourseRow> {
           ..write('title: $title, ')
           ..write('units: $units, ')
           ..write('ca: $ca, ')
-          ..write('exam: $exam')
+          ..write('exam: $exam, ')
+          ..write('elective: $elective')
           ..write(')'))
         .toString();
   }
@@ -1094,6 +1133,7 @@ typedef $$CourseRowsTableCreateCompanionBuilder = CourseRowsCompanion Function({
   required int units,
   Value<double?> ca,
   Value<double?> exam,
+  Value<bool> elective,
 });
 typedef $$CourseRowsTableUpdateCompanionBuilder = CourseRowsCompanion Function({
   Value<int> id,
@@ -1103,6 +1143,7 @@ typedef $$CourseRowsTableUpdateCompanionBuilder = CourseRowsCompanion Function({
   Value<int> units,
   Value<double?> ca,
   Value<double?> exam,
+  Value<bool> elective,
 });
 
 class $$CourseRowsTableFilterComposer
@@ -1134,6 +1175,9 @@ class $$CourseRowsTableFilterComposer
 
   ColumnFilters<double> get exam => $composableBuilder(
       column: $table.exam, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get elective => $composableBuilder(
+      column: $table.elective, builder: (column) => ColumnFilters(column));
 }
 
 class $$CourseRowsTableOrderingComposer
@@ -1165,6 +1209,9 @@ class $$CourseRowsTableOrderingComposer
 
   ColumnOrderings<double> get exam => $composableBuilder(
       column: $table.exam, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get elective => $composableBuilder(
+      column: $table.elective, builder: (column) => ColumnOrderings(column));
 }
 
 class $$CourseRowsTableAnnotationComposer
@@ -1196,6 +1243,9 @@ class $$CourseRowsTableAnnotationComposer
 
   GeneratedColumn<double> get exam =>
       $composableBuilder(column: $table.exam, builder: (column) => column);
+
+  GeneratedColumn<bool> get elective =>
+      $composableBuilder(column: $table.elective, builder: (column) => column);
 }
 
 class $$CourseRowsTableTableManager extends RootTableManager<
@@ -1228,6 +1278,7 @@ class $$CourseRowsTableTableManager extends RootTableManager<
             Value<int> units = const Value.absent(),
             Value<double?> ca = const Value.absent(),
             Value<double?> exam = const Value.absent(),
+            Value<bool> elective = const Value.absent(),
           }) =>
               CourseRowsCompanion(
             id: id,
@@ -1237,6 +1288,7 @@ class $$CourseRowsTableTableManager extends RootTableManager<
             units: units,
             ca: ca,
             exam: exam,
+            elective: elective,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
@@ -1246,6 +1298,7 @@ class $$CourseRowsTableTableManager extends RootTableManager<
             required int units,
             Value<double?> ca = const Value.absent(),
             Value<double?> exam = const Value.absent(),
+            Value<bool> elective = const Value.absent(),
           }) =>
               CourseRowsCompanion.insert(
             id: id,
@@ -1255,6 +1308,7 @@ class $$CourseRowsTableTableManager extends RootTableManager<
             units: units,
             ca: ca,
             exam: exam,
+            elective: elective,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (

@@ -4,6 +4,7 @@ import '../features/calculator/application/records.dart';
 import '../features/calculator/domain/gpa.dart';
 import '../features/calculator/presentation/calculator_screen.dart';
 import '../features/calculator/presentation/scale_screen.dart';
+import '../features/home/home_screen.dart';
 
 ThemeData theme(Brightness b) => ThemeData(
     useMaterial3: true,
@@ -29,16 +30,16 @@ class Shell extends StatefulWidget {
 }
 
 class _ShellState extends State<Shell> {
-  int index = 1;
+  int index = 0;
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: IndexedStack(index: index, children: const [
-          Upcoming('Home', 4),
-          CalculatorScreen(),
-          Upcoming('Planner', 6),
-          Upcoming('Analytics', 8),
-          Settings(),
+        body: IndexedStack(index: index, children: [
+          HomeScreen(onOpenCalculator: () => setState(() => index = 1)),
+          const CalculatorScreen(),
+          const Upcoming('Planner', 6),
+          const Upcoming('Analytics', 8),
+          const Settings(),
         ]),
         bottomNavigationBar: NavigationBar(
           selectedIndex: index,

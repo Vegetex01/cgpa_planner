@@ -16,7 +16,8 @@ const fivePointScale = [
 ];
 
 class Course {
-  const Course({required this.code, required this.title, required this.units, this.ca, this.exam});
+  const Course({required this.code, required this.title, required this.units, this.ca, this.exam, this.elective = false});
+  final bool elective;
   final String code;
   final String title;
   final int units;
@@ -99,4 +100,14 @@ String? validateScale(List<GradeBand> scale) {
     if (i > 0 && b.points > scale[i - 1].points) return 'A lower grade cannot earn more points';
   }
   return scale.last.min == 0 ? null : 'The lowest grade must start at 0';
+}
+
+/// Keys of courses that were failed and have not been passed in any attempt.
+Set<String> carryovers(List<Semester> semesters, [List<GradeBand> scale = fivePointScale]) {
+  final failed = <String>{}, passed = <String>{};
+  for (final c in semesters.expand((s) => s.courses)) {
+    final g = c.grade(scale);
+    if (g != null) (g.points > 0 ? passed : failed).add(c.key);
+  }
+  return failed.difference(passed);
 }
