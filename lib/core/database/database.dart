@@ -2,7 +2,22 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import '../../features/calculator/domain/gpa.dart';
 
+import '../../features/planner/plan.dart';
+
 part 'database.g.dart';
+
+@DataClassName('PlanRow')
+class PlanRows extends Table {
+  IntColumn get term => integer()();
+  TextColumn get code => text()();
+  IntColumn get units => integer()();
+  TextColumn get letter => text()();
+}
+
+@DataClassName('TargetRow')
+class TargetRows extends Table {
+  RealColumn get target => real()();
+}
 
 @DataClassName('SemesterRow')
 class SemesterRows extends Table {
@@ -41,7 +56,7 @@ class GradeRows extends Table {
   RealColumn get points => real()();
 }
 
-@DriftDatabase(tables: [SemesterRows, CourseRows, Prefs, GradeRows])
+@DriftDatabase(tables: [SemesterRows, CourseRows, Prefs, GradeRows, PlanRows, TargetRows])
 class AppDatabase extends _$AppDatabase {
   AppDatabase()
       : super(driftDatabase(
@@ -53,15 +68,41 @@ class AppDatabase extends _$AppDatabase {
         ));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
           if (from < 2) await m.createTable(gradeRows);
           if (from < 3) await m.addColumn(courseRows, courseRows.elective);
+          if (from < 4) {
+            await m.createTable(planRows);
+            await m.createTable(targetRows);
+          }
         },
       );
+
+  Future<Plan> loadPlan() async {
+    final rows = await select(planRows).get();
+    final target = await select(targetRows).getSingleOrNull();
+    return Plan(
+      target: target?.target,
+      courses: [for (final r in rows) PlannedCourse(r.term, r.code, r.units, r.letter)],
+    );
+  }
+
+  Future<void> savePlan(Plan plan) => transaction(() async {
+        await delete(planRows).go();
+        await delete(targetRows).go();
+        for (final c in plan.courses) {
+          await into(planRows).insert(PlanRowsCompanion.insert(
+              term: c.term, code: c.code, units: c.units, letter: c.letter));
+        }
+        final target = plan.target;
+        if (target != null) {
+          await into(targetRows).insert(TargetRowsCompanion.insert(target: target));
+        }
+      });
 
   Future<List<GradeBand>> loadScale() async {
     final rows = await (select(gradeRows)..orderBy([(t) => OrderingTerm.desc(t.minScore)])).get();

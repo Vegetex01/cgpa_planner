@@ -5,6 +5,7 @@ import '../features/calculator/domain/gpa.dart';
 import '../features/calculator/presentation/calculator_screen.dart';
 import '../features/calculator/presentation/scale_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/planner/planner_screen.dart';
 
 ThemeData theme(Brightness b) => ThemeData(
     useMaterial3: true,
@@ -37,7 +38,7 @@ class _ShellState extends State<Shell> {
         body: IndexedStack(index: index, children: [
           HomeScreen(onOpenCalculator: () => setState(() => index = 1)),
           const CalculatorScreen(),
-          const Upcoming('Planner', 6),
+          const PlannerScreen(),
           const Upcoming('Analytics', 8),
           const Settings(),
         ]),

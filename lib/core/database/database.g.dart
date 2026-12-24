@@ -984,6 +984,425 @@ class GradeRowsCompanion extends UpdateCompanion<GradeRow> {
   }
 }
 
+class $PlanRowsTable extends PlanRows with TableInfo<$PlanRowsTable, PlanRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _termMeta = const VerificationMeta('term');
+  @override
+  late final GeneratedColumn<int> term = GeneratedColumn<int>(
+      'term', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+      'code', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _unitsMeta = const VerificationMeta('units');
+  @override
+  late final GeneratedColumn<int> units = GeneratedColumn<int>(
+      'units', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _letterMeta = const VerificationMeta('letter');
+  @override
+  late final GeneratedColumn<String> letter = GeneratedColumn<String>(
+      'letter', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [term, code, units, letter];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_rows';
+  @override
+  VerificationContext validateIntegrity(Insertable<PlanRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('term')) {
+      context.handle(
+          _termMeta, term.isAcceptableOrUnknown(data['term']!, _termMeta));
+    } else if (isInserting) {
+      context.missing(_termMeta);
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+          _codeMeta, code.isAcceptableOrUnknown(data['code']!, _codeMeta));
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('units')) {
+      context.handle(
+          _unitsMeta, units.isAcceptableOrUnknown(data['units']!, _unitsMeta));
+    } else if (isInserting) {
+      context.missing(_unitsMeta);
+    }
+    if (data.containsKey('letter')) {
+      context.handle(_letterMeta,
+          letter.isAcceptableOrUnknown(data['letter']!, _letterMeta));
+    } else if (isInserting) {
+      context.missing(_letterMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => const {};
+  @override
+  PlanRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanRow(
+      term: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}term'])!,
+      code: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}code'])!,
+      units: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}units'])!,
+      letter: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}letter'])!,
+    );
+  }
+
+  @override
+  $PlanRowsTable createAlias(String alias) {
+    return $PlanRowsTable(attachedDatabase, alias);
+  }
+}
+
+class PlanRow extends DataClass implements Insertable<PlanRow> {
+  final int term;
+  final String code;
+  final int units;
+  final String letter;
+  const PlanRow(
+      {required this.term,
+      required this.code,
+      required this.units,
+      required this.letter});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['term'] = Variable<int>(term);
+    map['code'] = Variable<String>(code);
+    map['units'] = Variable<int>(units);
+    map['letter'] = Variable<String>(letter);
+    return map;
+  }
+
+  PlanRowsCompanion toCompanion(bool nullToAbsent) {
+    return PlanRowsCompanion(
+      term: Value(term),
+      code: Value(code),
+      units: Value(units),
+      letter: Value(letter),
+    );
+  }
+
+  factory PlanRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanRow(
+      term: serializer.fromJson<int>(json['term']),
+      code: serializer.fromJson<String>(json['code']),
+      units: serializer.fromJson<int>(json['units']),
+      letter: serializer.fromJson<String>(json['letter']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'term': serializer.toJson<int>(term),
+      'code': serializer.toJson<String>(code),
+      'units': serializer.toJson<int>(units),
+      'letter': serializer.toJson<String>(letter),
+    };
+  }
+
+  PlanRow copyWith({int? term, String? code, int? units, String? letter}) =>
+      PlanRow(
+        term: term ?? this.term,
+        code: code ?? this.code,
+        units: units ?? this.units,
+        letter: letter ?? this.letter,
+      );
+  PlanRow copyWithCompanion(PlanRowsCompanion data) {
+    return PlanRow(
+      term: data.term.present ? data.term.value : this.term,
+      code: data.code.present ? data.code.value : this.code,
+      units: data.units.present ? data.units.value : this.units,
+      letter: data.letter.present ? data.letter.value : this.letter,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanRow(')
+          ..write('term: $term, ')
+          ..write('code: $code, ')
+          ..write('units: $units, ')
+          ..write('letter: $letter')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(term, code, units, letter);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanRow &&
+          other.term == this.term &&
+          other.code == this.code &&
+          other.units == this.units &&
+          other.letter == this.letter);
+}
+
+class PlanRowsCompanion extends UpdateCompanion<PlanRow> {
+  final Value<int> term;
+  final Value<String> code;
+  final Value<int> units;
+  final Value<String> letter;
+  final Value<int> rowid;
+  const PlanRowsCompanion({
+    this.term = const Value.absent(),
+    this.code = const Value.absent(),
+    this.units = const Value.absent(),
+    this.letter = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanRowsCompanion.insert({
+    required int term,
+    required String code,
+    required int units,
+    required String letter,
+    this.rowid = const Value.absent(),
+  })  : term = Value(term),
+        code = Value(code),
+        units = Value(units),
+        letter = Value(letter);
+  static Insertable<PlanRow> custom({
+    Expression<int>? term,
+    Expression<String>? code,
+    Expression<int>? units,
+    Expression<String>? letter,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (term != null) 'term': term,
+      if (code != null) 'code': code,
+      if (units != null) 'units': units,
+      if (letter != null) 'letter': letter,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanRowsCompanion copyWith(
+      {Value<int>? term,
+      Value<String>? code,
+      Value<int>? units,
+      Value<String>? letter,
+      Value<int>? rowid}) {
+    return PlanRowsCompanion(
+      term: term ?? this.term,
+      code: code ?? this.code,
+      units: units ?? this.units,
+      letter: letter ?? this.letter,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (term.present) {
+      map['term'] = Variable<int>(term.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (units.present) {
+      map['units'] = Variable<int>(units.value);
+    }
+    if (letter.present) {
+      map['letter'] = Variable<String>(letter.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanRowsCompanion(')
+          ..write('term: $term, ')
+          ..write('code: $code, ')
+          ..write('units: $units, ')
+          ..write('letter: $letter, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TargetRowsTable extends TargetRows
+    with TableInfo<$TargetRowsTable, TargetRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TargetRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<double> target = GeneratedColumn<double>(
+      'target', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [target];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'target_rows';
+  @override
+  VerificationContext validateIntegrity(Insertable<TargetRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('target')) {
+      context.handle(_targetMeta,
+          target.isAcceptableOrUnknown(data['target']!, _targetMeta));
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => const {};
+  @override
+  TargetRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TargetRow(
+      target: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}target'])!,
+    );
+  }
+
+  @override
+  $TargetRowsTable createAlias(String alias) {
+    return $TargetRowsTable(attachedDatabase, alias);
+  }
+}
+
+class TargetRow extends DataClass implements Insertable<TargetRow> {
+  final double target;
+  const TargetRow({required this.target});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['target'] = Variable<double>(target);
+    return map;
+  }
+
+  TargetRowsCompanion toCompanion(bool nullToAbsent) {
+    return TargetRowsCompanion(
+      target: Value(target),
+    );
+  }
+
+  factory TargetRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TargetRow(
+      target: serializer.fromJson<double>(json['target']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'target': serializer.toJson<double>(target),
+    };
+  }
+
+  TargetRow copyWith({double? target}) => TargetRow(
+        target: target ?? this.target,
+      );
+  TargetRow copyWithCompanion(TargetRowsCompanion data) {
+    return TargetRow(
+      target: data.target.present ? data.target.value : this.target,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TargetRow(')
+          ..write('target: $target')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => target.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TargetRow && other.target == this.target);
+}
+
+class TargetRowsCompanion extends UpdateCompanion<TargetRow> {
+  final Value<double> target;
+  final Value<int> rowid;
+  const TargetRowsCompanion({
+    this.target = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TargetRowsCompanion.insert({
+    required double target,
+    this.rowid = const Value.absent(),
+  }) : target = Value(target);
+  static Insertable<TargetRow> custom({
+    Expression<double>? target,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (target != null) 'target': target,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TargetRowsCompanion copyWith({Value<double>? target, Value<int>? rowid}) {
+    return TargetRowsCompanion(
+      target: target ?? this.target,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (target.present) {
+      map['target'] = Variable<double>(target.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TargetRowsCompanion(')
+          ..write('target: $target, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -991,12 +1410,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CourseRowsTable courseRows = $CourseRowsTable(this);
   late final $PrefsTable prefs = $PrefsTable(this);
   late final $GradeRowsTable gradeRows = $GradeRowsTable(this);
+  late final $PlanRowsTable planRows = $PlanRowsTable(this);
+  late final $TargetRowsTable targetRows = $TargetRowsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [semesterRows, courseRows, prefs, gradeRows];
+      [semesterRows, courseRows, prefs, gradeRows, planRows, targetRows];
 }
 
 typedef $$SemesterRowsTableCreateCompanionBuilder = SemesterRowsCompanion
@@ -1589,6 +2010,269 @@ typedef $$GradeRowsTableProcessedTableManager = ProcessedTableManager<
     (GradeRow, BaseReferences<_$AppDatabase, $GradeRowsTable, GradeRow>),
     GradeRow,
     PrefetchHooks Function()>;
+typedef $$PlanRowsTableCreateCompanionBuilder = PlanRowsCompanion Function({
+  required int term,
+  required String code,
+  required int units,
+  required String letter,
+  Value<int> rowid,
+});
+typedef $$PlanRowsTableUpdateCompanionBuilder = PlanRowsCompanion Function({
+  Value<int> term,
+  Value<String> code,
+  Value<int> units,
+  Value<String> letter,
+  Value<int> rowid,
+});
+
+class $$PlanRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $PlanRowsTable> {
+  $$PlanRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get term => $composableBuilder(
+      column: $table.term, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get code => $composableBuilder(
+      column: $table.code, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get units => $composableBuilder(
+      column: $table.units, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get letter => $composableBuilder(
+      column: $table.letter, builder: (column) => ColumnFilters(column));
+}
+
+class $$PlanRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanRowsTable> {
+  $$PlanRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get term => $composableBuilder(
+      column: $table.term, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get code => $composableBuilder(
+      column: $table.code, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get units => $composableBuilder(
+      column: $table.units, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get letter => $composableBuilder(
+      column: $table.letter, builder: (column) => ColumnOrderings(column));
+}
+
+class $$PlanRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanRowsTable> {
+  $$PlanRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get term =>
+      $composableBuilder(column: $table.term, builder: (column) => column);
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<int> get units =>
+      $composableBuilder(column: $table.units, builder: (column) => column);
+
+  GeneratedColumn<String> get letter =>
+      $composableBuilder(column: $table.letter, builder: (column) => column);
+}
+
+class $$PlanRowsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PlanRowsTable,
+    PlanRow,
+    $$PlanRowsTableFilterComposer,
+    $$PlanRowsTableOrderingComposer,
+    $$PlanRowsTableAnnotationComposer,
+    $$PlanRowsTableCreateCompanionBuilder,
+    $$PlanRowsTableUpdateCompanionBuilder,
+    (PlanRow, BaseReferences<_$AppDatabase, $PlanRowsTable, PlanRow>),
+    PlanRow,
+    PrefetchHooks Function()> {
+  $$PlanRowsTableTableManager(_$AppDatabase db, $PlanRowsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> term = const Value.absent(),
+            Value<String> code = const Value.absent(),
+            Value<int> units = const Value.absent(),
+            Value<String> letter = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PlanRowsCompanion(
+            term: term,
+            code: code,
+            units: units,
+            letter: letter,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required int term,
+            required String code,
+            required int units,
+            required String letter,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PlanRowsCompanion.insert(
+            term: term,
+            code: code,
+            units: units,
+            letter: letter,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PlanRowsTable, PlanRow>(table),
+                    BaseReferences<_$AppDatabase, $PlanRowsTable, PlanRow>(
+                        db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$PlanRowsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PlanRowsTable,
+    PlanRow,
+    $$PlanRowsTableFilterComposer,
+    $$PlanRowsTableOrderingComposer,
+    $$PlanRowsTableAnnotationComposer,
+    $$PlanRowsTableCreateCompanionBuilder,
+    $$PlanRowsTableUpdateCompanionBuilder,
+    (PlanRow, BaseReferences<_$AppDatabase, $PlanRowsTable, PlanRow>),
+    PlanRow,
+    PrefetchHooks Function()>;
+typedef $$TargetRowsTableCreateCompanionBuilder = TargetRowsCompanion Function({
+  required double target,
+  Value<int> rowid,
+});
+typedef $$TargetRowsTableUpdateCompanionBuilder = TargetRowsCompanion Function({
+  Value<double> target,
+  Value<int> rowid,
+});
+
+class $$TargetRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $TargetRowsTable> {
+  $$TargetRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<double> get target => $composableBuilder(
+      column: $table.target, builder: (column) => ColumnFilters(column));
+}
+
+class $$TargetRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TargetRowsTable> {
+  $$TargetRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<double> get target => $composableBuilder(
+      column: $table.target, builder: (column) => ColumnOrderings(column));
+}
+
+class $$TargetRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TargetRowsTable> {
+  $$TargetRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<double> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+}
+
+class $$TargetRowsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $TargetRowsTable,
+    TargetRow,
+    $$TargetRowsTableFilterComposer,
+    $$TargetRowsTableOrderingComposer,
+    $$TargetRowsTableAnnotationComposer,
+    $$TargetRowsTableCreateCompanionBuilder,
+    $$TargetRowsTableUpdateCompanionBuilder,
+    (TargetRow, BaseReferences<_$AppDatabase, $TargetRowsTable, TargetRow>),
+    TargetRow,
+    PrefetchHooks Function()> {
+  $$TargetRowsTableTableManager(_$AppDatabase db, $TargetRowsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TargetRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TargetRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TargetRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<double> target = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TargetRowsCompanion(
+            target: target,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required double target,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TargetRowsCompanion.insert(
+            target: target,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$TargetRowsTable, TargetRow>(table),
+                    BaseReferences<_$AppDatabase, $TargetRowsTable, TargetRow>(
+                        db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$TargetRowsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $TargetRowsTable,
+    TargetRow,
+    $$TargetRowsTableFilterComposer,
+    $$TargetRowsTableOrderingComposer,
+    $$TargetRowsTableAnnotationComposer,
+    $$TargetRowsTableCreateCompanionBuilder,
+    $$TargetRowsTableUpdateCompanionBuilder,
+    (TargetRow, BaseReferences<_$AppDatabase, $TargetRowsTable, TargetRow>),
+    TargetRow,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1601,4 +2285,8 @@ class $AppDatabaseManager {
       $$PrefsTableTableManager(_db, _db.prefs);
   $$GradeRowsTableTableManager get gradeRows =>
       $$GradeRowsTableTableManager(_db, _db.gradeRows);
+  $$PlanRowsTableTableManager get planRows =>
+      $$PlanRowsTableTableManager(_db, _db.planRows);
+  $$TargetRowsTableTableManager get targetRows =>
+      $$TargetRowsTableTableManager(_db, _db.targetRows);
 }

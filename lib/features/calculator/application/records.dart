@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/database.dart';
+import '../../planner/plan.dart';
 import '../domain/gpa.dart';
 
 /// Null means nothing is saved (used by widget tests).
@@ -14,6 +15,15 @@ final scaleProvider = StateProvider<List<GradeBand>>((ref) {
     if (previous != null) ref.read(databaseProvider)?.saveScale(next);
   });
   return ref.read(initialScaleProvider);
+});
+
+final initialPlanProvider = Provider((_) => const Plan());
+
+final planProvider = StateProvider<Plan>((ref) {
+  ref.listenSelf((previous, next) {
+    if (previous != null) ref.read(databaseProvider)?.savePlan(next);
+  });
+  return ref.read(initialPlanProvider);
 });
 
 final recordsProvider = NotifierProvider<Records, List<Semester>>(Records.new);
