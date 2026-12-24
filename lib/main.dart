@@ -9,11 +9,13 @@ Future<void> main() async {
   final db = AppDatabase();
   final records = await db.load();
   final policy = await db.loadPolicy();
+  final scale = await db.loadScale();
   runApp(ProviderScope(
     overrides: [
       databaseProvider.overrideWithValue(db),
       initialRecordsProvider.overrideWithValue(records),
       initialPolicyProvider.overrideWithValue(policy),
+      initialScaleProvider.overrideWithValue(scale),
     ],
     child: const CgpaApp(),
   ));

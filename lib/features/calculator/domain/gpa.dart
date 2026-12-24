@@ -81,3 +81,22 @@ String? validateCourse(Course c, Iterable<Course> others) {
   if (others.any((o) => o.key == c.key)) return '${c.code} is already in this semester';
   return null;
 }
+
+/// GPA per academic year, taking two semesters as one year.
+List<double?> yearlyGpa(List<Semester> semesters, [List<GradeBand> scale = fivePointScale]) => [
+      for (var i = 0; i < semesters.length; i += 2)
+        gpa(semesters.skip(i).take(2).expand((s) => s.courses), scale),
+    ];
+
+/// Returns an error message, or null if the scale is usable.
+String? validateScale(List<GradeBand> scale) {
+  if (scale.isEmpty) return 'Add at least one grade';
+  final letters = <String>{};
+  for (final (i, b) in scale.indexed) {
+    if (b.letter.isEmpty || !letters.add(b.letter)) return 'Grade letters must be filled in and unique';
+    if (b.min < 0 || b.min > 100 || b.points < 0) return 'Check the scores and points';
+    if (i > 0 && b.min >= scale[i - 1].min) return 'Minimum scores must go from high to low';
+    if (i > 0 && b.points > scale[i - 1].points) return 'A lower grade cannot earn more points';
+  }
+  return scale.last.min == 0 ? null : 'The lowest grade must start at 0';
+}

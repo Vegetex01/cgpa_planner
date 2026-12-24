@@ -716,18 +716,248 @@ class PrefsCompanion extends UpdateCompanion<Pref> {
   }
 }
 
+class $GradeRowsTable extends GradeRows
+    with TableInfo<$GradeRowsTable, GradeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GradeRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _letterMeta = const VerificationMeta('letter');
+  @override
+  late final GeneratedColumn<String> letter = GeneratedColumn<String>(
+      'letter', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _minScoreMeta =
+      const VerificationMeta('minScore');
+  @override
+  late final GeneratedColumn<double> minScore = GeneratedColumn<double>(
+      'min_score', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _pointsMeta = const VerificationMeta('points');
+  @override
+  late final GeneratedColumn<double> points = GeneratedColumn<double>(
+      'points', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [letter, minScore, points];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'grade_rows';
+  @override
+  VerificationContext validateIntegrity(Insertable<GradeRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('letter')) {
+      context.handle(_letterMeta,
+          letter.isAcceptableOrUnknown(data['letter']!, _letterMeta));
+    } else if (isInserting) {
+      context.missing(_letterMeta);
+    }
+    if (data.containsKey('min_score')) {
+      context.handle(_minScoreMeta,
+          minScore.isAcceptableOrUnknown(data['min_score']!, _minScoreMeta));
+    } else if (isInserting) {
+      context.missing(_minScoreMeta);
+    }
+    if (data.containsKey('points')) {
+      context.handle(_pointsMeta,
+          points.isAcceptableOrUnknown(data['points']!, _pointsMeta));
+    } else if (isInserting) {
+      context.missing(_pointsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => const {};
+  @override
+  GradeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GradeRow(
+      letter: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}letter'])!,
+      minScore: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}min_score'])!,
+      points: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}points'])!,
+    );
+  }
+
+  @override
+  $GradeRowsTable createAlias(String alias) {
+    return $GradeRowsTable(attachedDatabase, alias);
+  }
+}
+
+class GradeRow extends DataClass implements Insertable<GradeRow> {
+  final String letter;
+  final double minScore;
+  final double points;
+  const GradeRow(
+      {required this.letter, required this.minScore, required this.points});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['letter'] = Variable<String>(letter);
+    map['min_score'] = Variable<double>(minScore);
+    map['points'] = Variable<double>(points);
+    return map;
+  }
+
+  GradeRowsCompanion toCompanion(bool nullToAbsent) {
+    return GradeRowsCompanion(
+      letter: Value(letter),
+      minScore: Value(minScore),
+      points: Value(points),
+    );
+  }
+
+  factory GradeRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GradeRow(
+      letter: serializer.fromJson<String>(json['letter']),
+      minScore: serializer.fromJson<double>(json['minScore']),
+      points: serializer.fromJson<double>(json['points']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'letter': serializer.toJson<String>(letter),
+      'minScore': serializer.toJson<double>(minScore),
+      'points': serializer.toJson<double>(points),
+    };
+  }
+
+  GradeRow copyWith({String? letter, double? minScore, double? points}) =>
+      GradeRow(
+        letter: letter ?? this.letter,
+        minScore: minScore ?? this.minScore,
+        points: points ?? this.points,
+      );
+  GradeRow copyWithCompanion(GradeRowsCompanion data) {
+    return GradeRow(
+      letter: data.letter.present ? data.letter.value : this.letter,
+      minScore: data.minScore.present ? data.minScore.value : this.minScore,
+      points: data.points.present ? data.points.value : this.points,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GradeRow(')
+          ..write('letter: $letter, ')
+          ..write('minScore: $minScore, ')
+          ..write('points: $points')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(letter, minScore, points);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GradeRow &&
+          other.letter == this.letter &&
+          other.minScore == this.minScore &&
+          other.points == this.points);
+}
+
+class GradeRowsCompanion extends UpdateCompanion<GradeRow> {
+  final Value<String> letter;
+  final Value<double> minScore;
+  final Value<double> points;
+  final Value<int> rowid;
+  const GradeRowsCompanion({
+    this.letter = const Value.absent(),
+    this.minScore = const Value.absent(),
+    this.points = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GradeRowsCompanion.insert({
+    required String letter,
+    required double minScore,
+    required double points,
+    this.rowid = const Value.absent(),
+  })  : letter = Value(letter),
+        minScore = Value(minScore),
+        points = Value(points);
+  static Insertable<GradeRow> custom({
+    Expression<String>? letter,
+    Expression<double>? minScore,
+    Expression<double>? points,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (letter != null) 'letter': letter,
+      if (minScore != null) 'min_score': minScore,
+      if (points != null) 'points': points,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GradeRowsCompanion copyWith(
+      {Value<String>? letter,
+      Value<double>? minScore,
+      Value<double>? points,
+      Value<int>? rowid}) {
+    return GradeRowsCompanion(
+      letter: letter ?? this.letter,
+      minScore: minScore ?? this.minScore,
+      points: points ?? this.points,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (letter.present) {
+      map['letter'] = Variable<String>(letter.value);
+    }
+    if (minScore.present) {
+      map['min_score'] = Variable<double>(minScore.value);
+    }
+    if (points.present) {
+      map['points'] = Variable<double>(points.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GradeRowsCompanion(')
+          ..write('letter: $letter, ')
+          ..write('minScore: $minScore, ')
+          ..write('points: $points, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $SemesterRowsTable semesterRows = $SemesterRowsTable(this);
   late final $CourseRowsTable courseRows = $CourseRowsTable(this);
   late final $PrefsTable prefs = $PrefsTable(this);
+  late final $GradeRowsTable gradeRows = $GradeRowsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [semesterRows, courseRows, prefs];
+      [semesterRows, courseRows, prefs, gradeRows];
 }
 
 typedef $$SemesterRowsTableCreateCompanionBuilder = SemesterRowsCompanion
@@ -1166,6 +1396,145 @@ typedef $$PrefsTableProcessedTableManager = ProcessedTableManager<
     (Pref, BaseReferences<_$AppDatabase, $PrefsTable, Pref>),
     Pref,
     PrefetchHooks Function()>;
+typedef $$GradeRowsTableCreateCompanionBuilder = GradeRowsCompanion Function({
+  required String letter,
+  required double minScore,
+  required double points,
+  Value<int> rowid,
+});
+typedef $$GradeRowsTableUpdateCompanionBuilder = GradeRowsCompanion Function({
+  Value<String> letter,
+  Value<double> minScore,
+  Value<double> points,
+  Value<int> rowid,
+});
+
+class $$GradeRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $GradeRowsTable> {
+  $$GradeRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get letter => $composableBuilder(
+      column: $table.letter, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get minScore => $composableBuilder(
+      column: $table.minScore, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get points => $composableBuilder(
+      column: $table.points, builder: (column) => ColumnFilters(column));
+}
+
+class $$GradeRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GradeRowsTable> {
+  $$GradeRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get letter => $composableBuilder(
+      column: $table.letter, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get minScore => $composableBuilder(
+      column: $table.minScore, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get points => $composableBuilder(
+      column: $table.points, builder: (column) => ColumnOrderings(column));
+}
+
+class $$GradeRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GradeRowsTable> {
+  $$GradeRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get letter =>
+      $composableBuilder(column: $table.letter, builder: (column) => column);
+
+  GeneratedColumn<double> get minScore =>
+      $composableBuilder(column: $table.minScore, builder: (column) => column);
+
+  GeneratedColumn<double> get points =>
+      $composableBuilder(column: $table.points, builder: (column) => column);
+}
+
+class $$GradeRowsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $GradeRowsTable,
+    GradeRow,
+    $$GradeRowsTableFilterComposer,
+    $$GradeRowsTableOrderingComposer,
+    $$GradeRowsTableAnnotationComposer,
+    $$GradeRowsTableCreateCompanionBuilder,
+    $$GradeRowsTableUpdateCompanionBuilder,
+    (GradeRow, BaseReferences<_$AppDatabase, $GradeRowsTable, GradeRow>),
+    GradeRow,
+    PrefetchHooks Function()> {
+  $$GradeRowsTableTableManager(_$AppDatabase db, $GradeRowsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GradeRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GradeRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GradeRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> letter = const Value.absent(),
+            Value<double> minScore = const Value.absent(),
+            Value<double> points = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              GradeRowsCompanion(
+            letter: letter,
+            minScore: minScore,
+            points: points,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String letter,
+            required double minScore,
+            required double points,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              GradeRowsCompanion.insert(
+            letter: letter,
+            minScore: minScore,
+            points: points,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$GradeRowsTable, GradeRow>(table),
+                    BaseReferences<_$AppDatabase, $GradeRowsTable, GradeRow>(
+                        db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$GradeRowsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $GradeRowsTable,
+    GradeRow,
+    $$GradeRowsTableFilterComposer,
+    $$GradeRowsTableOrderingComposer,
+    $$GradeRowsTableAnnotationComposer,
+    $$GradeRowsTableCreateCompanionBuilder,
+    $$GradeRowsTableUpdateCompanionBuilder,
+    (GradeRow, BaseReferences<_$AppDatabase, $GradeRowsTable, GradeRow>),
+    GradeRow,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1176,4 +1545,6 @@ class $AppDatabaseManager {
       $$CourseRowsTableTableManager(_db, _db.courseRows);
   $$PrefsTableTableManager get prefs =>
       $$PrefsTableTableManager(_db, _db.prefs);
+  $$GradeRowsTableTableManager get gradeRows =>
+      $$GradeRowsTableTableManager(_db, _db.gradeRows);
 }

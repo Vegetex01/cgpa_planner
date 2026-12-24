@@ -7,6 +7,15 @@ final databaseProvider = Provider<AppDatabase?>((_) => null);
 final initialRecordsProvider = Provider<List<Semester>>((_) => const []);
 final initialPolicyProvider = Provider((_) => RepeatPolicy.countAll);
 
+final initialScaleProvider = Provider<List<GradeBand>>((_) => fivePointScale);
+
+final scaleProvider = StateProvider<List<GradeBand>>((ref) {
+  ref.listenSelf((previous, next) {
+    if (previous != null) ref.read(databaseProvider)?.saveScale(next);
+  });
+  return ref.read(initialScaleProvider);
+});
+
 final recordsProvider = NotifierProvider<Records, List<Semester>>(Records.new);
 
 final policyProvider = StateProvider<RepeatPolicy>((ref) {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/calculator/application/records.dart';
 import '../features/calculator/domain/gpa.dart';
 import '../features/calculator/presentation/calculator_screen.dart';
+import '../features/calculator/presentation/scale_screen.dart';
 
 ThemeData theme(Brightness b) => ThemeData(
     useMaterial3: true,
@@ -70,7 +71,14 @@ class Settings extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
         appBar: AppBar(title: const Text('Settings')),
-        body: ListTile(
+        body: ListView(children: [
+          ListTile(
+            title: const Text('Grading scale'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const ScaleScreen())),
+          ),
+          ListTile(
           title: const Text('Repeated courses count'),
           trailing: DropdownButton<RepeatPolicy>(
             value: ref.watch(policyProvider),
@@ -82,5 +90,6 @@ class Settings extends ConsumerWidget {
             ],
           ),
         ),
+        ]),
       );
 }

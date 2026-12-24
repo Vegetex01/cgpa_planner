@@ -33,7 +33,14 @@ class Prefs extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [SemesterRows, CourseRows, Prefs])
+@DataClassName('GradeRow')
+class GradeRows extends Table {
+  TextColumn get letter => text()();
+  RealColumn get minScore => real()();
+  RealColumn get points => real()();
+}
+
+@DriftDatabase(tables: [SemesterRows, CourseRows, Prefs, GradeRows])
 class AppDatabase extends _$AppDatabase {
   AppDatabase()
       : super(driftDatabase(
@@ -45,7 +52,29 @@ class AppDatabase extends _$AppDatabase {
         ));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await m.createTable(gradeRows);
+        },
+      );
+
+  Future<List<GradeBand>> loadScale() async {
+    final rows = await (select(gradeRows)..orderBy([(t) => OrderingTerm.desc(t.minScore)])).get();
+    return rows.isEmpty
+        ? fivePointScale
+        : [for (final r in rows) GradeBand(r.minScore, r.letter, r.points)];
+  }
+
+  Future<void> saveScale(List<GradeBand> scale) => transaction(() async {
+        await delete(gradeRows).go();
+        for (final b in scale) {
+          await into(gradeRows).insert(
+              GradeRowsCompanion.insert(letter: b.letter, minScore: b.min, points: b.points));
+        }
+      });
 
   Future<List<Semester>> load() async {
     final semesters = await (select(semesterRows)..orderBy([(t) => OrderingTerm(expression: t.id)])).get();

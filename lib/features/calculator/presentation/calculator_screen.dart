@@ -25,7 +25,9 @@ class CalculatorScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final semesters = ref.watch(recordsProvider);
     final records = ref.read(recordsProvider.notifier);
-    final total = cgpa(semesters, policy: ref.watch(policyProvider));
+    final scale = ref.watch(scaleProvider);
+    final total = cgpa(semesters, policy: ref.watch(policyProvider), scale: scale);
+    final years = yearlyGpa(semesters, scale);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Calculator')),
@@ -39,12 +41,13 @@ class CalculatorScreen extends ConsumerWidget {
         children: [
           Text('CGPA ${show(total)}', style: Theme.of(context).textTheme.displaySmall),
           if (semesters.isEmpty) const Text('Add a semester to start entering courses.'),
+          for (final (y, value) in years.indexed) Text('Year ${y + 1} GPA ${show(value)}'),
           for (final (s, semester) in semesters.indexed)
             Card(
               child: Column(children: [
                 ListTile(
                   title: Text(semester.name),
-                  subtitle: Text('GPA ${show(gpa(semester.courses))} · '
+                  subtitle: Text('GPA ${show(gpa(semester.courses, scale))} · '
                       '${semester.courses.fold(0, (n, c) => n + c.units)} units'),
                   trailing: IconButton(
                     tooltip: 'Delete semester',
@@ -58,7 +61,7 @@ class CalculatorScreen extends ConsumerWidget {
                   ListTile(
                     title: Text('${c.code}  ${c.title}'),
                     subtitle: Text('${c.units} units · ${c.total ?? 'awaiting result'} '
-                        '${c.grade()?.letter ?? ''}'),
+                        '${c.grade(scale)?.letter ?? ''}'),
                     onTap: () => edit(context, records, s, semester, i),
                     trailing: IconButton(
                       tooltip: 'Delete course',
