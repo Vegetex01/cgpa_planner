@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../calculator/application/records.dart';
 import 'plan.dart';
+import 'predict_screen.dart';
 
 class PlannerScreen extends ConsumerStatefulWidget {
   const PlannerScreen({super.key});
@@ -76,7 +77,13 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     final sorted = [...plan.courses]..sort((a, b) => a.term.compareTo(b.term));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Planner')),
+      appBar: AppBar(title: const Text('Planner'), actions: [
+        TextButton(
+          onPressed: () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const PredictScreen())),
+          child: const Text('Predict'),
+        ),
+      ]),
       floatingActionButton: FloatingActionButton.extended(
           heroTag: 'plan',
           onPressed: addCourse,

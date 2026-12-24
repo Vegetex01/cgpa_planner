@@ -60,7 +60,14 @@ double? gpa(Iterable<Course> courses, [List<GradeBand> scale = fivePointScale]) 
 double? cgpa(List<Semester> semesters,
     {RepeatPolicy policy = RepeatPolicy.countAll, List<GradeBand> scale = fivePointScale}) {
   final all = semesters.expand((s) => s.courses).where((c) => c.total != null);
-  if (policy == RepeatPolicy.countAll) return gpa(all, scale);
+  return gpa(countedCourses(all, policy, scale), scale);
+}
+
+/// The graded courses that count under [policy].
+Iterable<Course> countedCourses(Iterable<Course> courses,
+    [RepeatPolicy policy = RepeatPolicy.countAll, List<GradeBand> scale = fivePointScale]) {
+  final all = courses.where((c) => c.total != null);
+  if (policy == RepeatPolicy.countAll) return all;
   final kept = <String, Course>{};
   for (final c in all) {
     final old = kept[c.key];
@@ -70,7 +77,7 @@ double? cgpa(List<Semester> semesters,
       kept[c.key] = c;
     }
   }
-  return gpa(kept.values, scale);
+  return kept.values;
 }
 
 /// Returns an error message, or null if the course is valid.
