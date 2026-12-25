@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../features/analytics/analytics_screen.dart';
 import '../features/calculator/application/records.dart';
 import '../features/calculator/domain/gpa.dart';
 import '../features/calculator/presentation/calculator_screen.dart';
@@ -39,7 +40,7 @@ class _ShellState extends State<Shell> {
           HomeScreen(onOpenCalculator: () => setState(() => index = 1)),
           const CalculatorScreen(),
           const PlannerScreen(),
-          const Upcoming('Analytics', 8),
+          const AnalyticsScreen(),
           const Settings(),
         ]),
         bottomNavigationBar: NavigationBar(
