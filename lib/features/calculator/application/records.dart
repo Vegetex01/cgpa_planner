@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/database.dart';
 import '../../planner/plan.dart';
+import '../../tasks/reminders.dart';
 import '../../tasks/task.dart';
 import '../domain/gpa.dart';
 
@@ -31,7 +32,11 @@ final initialTasksProvider = Provider<List<StudyTask>>((_) => const []);
 
 final tasksProvider = StateProvider<List<StudyTask>>((ref) {
   ref.listenSelf((previous, next) {
-    if (previous != null) ref.read(databaseProvider)?.saveTasks(next);
+    final db = ref.read(databaseProvider);
+    if (previous != null && db != null) {
+      db.saveTasks(next);
+      Reminders.sync(next);
+    }
   });
   return ref.read(initialTasksProvider);
 });

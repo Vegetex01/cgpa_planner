@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/app.dart';
 import 'core/database/database.dart';
 import 'features/calculator/application/records.dart';
+import 'features/tasks/reminders.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,4 +24,5 @@ Future<void> main() async {
     ],
     child: const CgpaApp(),
   ));
+  Reminders.sync(tasks);
 }

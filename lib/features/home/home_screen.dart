@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../calculator/application/records.dart';
 import '../calculator/domain/gpa.dart';
+import '../reports/report_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key, required this.onOpenCalculator});
@@ -28,7 +29,13 @@ class HomeScreen extends ConsumerWidget {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Home')),
+      appBar: AppBar(title: const Text('Home'), actions: [
+        TextButton(
+          onPressed: () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const ReportScreen())),
+          child: const Text('PDF report'),
+        ),
+      ]),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         stat('CGPA', total?.toStringAsFixed(2) ?? '–'),
         stat('Units passed', '${passed.values.fold(0, (a, b) => a + b)}'),
