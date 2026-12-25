@@ -11,6 +11,7 @@ Future<void> main() async {
   final policy = await db.loadPolicy();
   final scale = await db.loadScale();
   final plan = await db.loadPlan();
+  final tasks = await db.loadTasks();
   runApp(ProviderScope(
     overrides: [
       databaseProvider.overrideWithValue(db),
@@ -18,6 +19,7 @@ Future<void> main() async {
       initialPolicyProvider.overrideWithValue(policy),
       initialScaleProvider.overrideWithValue(scale),
       initialPlanProvider.overrideWithValue(plan),
+      initialTasksProvider.overrideWithValue(tasks),
     ],
     child: const CgpaApp(),
   ));

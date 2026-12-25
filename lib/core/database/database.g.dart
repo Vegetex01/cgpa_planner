@@ -1403,6 +1403,314 @@ class TargetRowsCompanion extends UpdateCompanion<TargetRow> {
   }
 }
 
+class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TaskRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _courseMeta = const VerificationMeta('course');
+  @override
+  late final GeneratedColumn<String> course = GeneratedColumn<String>(
+      'course', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _dueMeta = const VerificationMeta('due');
+  @override
+  late final GeneratedColumn<DateTime> due = GeneratedColumn<DateTime>(
+      'due', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _priorityMeta =
+      const VerificationMeta('priority');
+  @override
+  late final GeneratedColumn<int> priority = GeneratedColumn<int>(
+      'priority', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _doneMeta = const VerificationMeta('done');
+  @override
+  late final GeneratedColumn<bool> done = GeneratedColumn<bool>(
+      'done', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("done" IN (0, 1))'));
+  @override
+  List<GeneratedColumn> get $columns => [title, course, due, priority, done];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'task_rows';
+  @override
+  VerificationContext validateIntegrity(Insertable<TaskRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('course')) {
+      context.handle(_courseMeta,
+          course.isAcceptableOrUnknown(data['course']!, _courseMeta));
+    } else if (isInserting) {
+      context.missing(_courseMeta);
+    }
+    if (data.containsKey('due')) {
+      context.handle(
+          _dueMeta, due.isAcceptableOrUnknown(data['due']!, _dueMeta));
+    } else if (isInserting) {
+      context.missing(_dueMeta);
+    }
+    if (data.containsKey('priority')) {
+      context.handle(_priorityMeta,
+          priority.isAcceptableOrUnknown(data['priority']!, _priorityMeta));
+    } else if (isInserting) {
+      context.missing(_priorityMeta);
+    }
+    if (data.containsKey('done')) {
+      context.handle(
+          _doneMeta, done.isAcceptableOrUnknown(data['done']!, _doneMeta));
+    } else if (isInserting) {
+      context.missing(_doneMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => const {};
+  @override
+  TaskRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TaskRow(
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      course: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}course'])!,
+      due: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}due'])!,
+      priority: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}priority'])!,
+      done: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}done'])!,
+    );
+  }
+
+  @override
+  $TaskRowsTable createAlias(String alias) {
+    return $TaskRowsTable(attachedDatabase, alias);
+  }
+}
+
+class TaskRow extends DataClass implements Insertable<TaskRow> {
+  final String title;
+  final String course;
+  final DateTime due;
+  final int priority;
+  final bool done;
+  const TaskRow(
+      {required this.title,
+      required this.course,
+      required this.due,
+      required this.priority,
+      required this.done});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['title'] = Variable<String>(title);
+    map['course'] = Variable<String>(course);
+    map['due'] = Variable<DateTime>(due);
+    map['priority'] = Variable<int>(priority);
+    map['done'] = Variable<bool>(done);
+    return map;
+  }
+
+  TaskRowsCompanion toCompanion(bool nullToAbsent) {
+    return TaskRowsCompanion(
+      title: Value(title),
+      course: Value(course),
+      due: Value(due),
+      priority: Value(priority),
+      done: Value(done),
+    );
+  }
+
+  factory TaskRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TaskRow(
+      title: serializer.fromJson<String>(json['title']),
+      course: serializer.fromJson<String>(json['course']),
+      due: serializer.fromJson<DateTime>(json['due']),
+      priority: serializer.fromJson<int>(json['priority']),
+      done: serializer.fromJson<bool>(json['done']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'title': serializer.toJson<String>(title),
+      'course': serializer.toJson<String>(course),
+      'due': serializer.toJson<DateTime>(due),
+      'priority': serializer.toJson<int>(priority),
+      'done': serializer.toJson<bool>(done),
+    };
+  }
+
+  TaskRow copyWith(
+          {String? title,
+          String? course,
+          DateTime? due,
+          int? priority,
+          bool? done}) =>
+      TaskRow(
+        title: title ?? this.title,
+        course: course ?? this.course,
+        due: due ?? this.due,
+        priority: priority ?? this.priority,
+        done: done ?? this.done,
+      );
+  TaskRow copyWithCompanion(TaskRowsCompanion data) {
+    return TaskRow(
+      title: data.title.present ? data.title.value : this.title,
+      course: data.course.present ? data.course.value : this.course,
+      due: data.due.present ? data.due.value : this.due,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      done: data.done.present ? data.done.value : this.done,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TaskRow(')
+          ..write('title: $title, ')
+          ..write('course: $course, ')
+          ..write('due: $due, ')
+          ..write('priority: $priority, ')
+          ..write('done: $done')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(title, course, due, priority, done);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TaskRow &&
+          other.title == this.title &&
+          other.course == this.course &&
+          other.due == this.due &&
+          other.priority == this.priority &&
+          other.done == this.done);
+}
+
+class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
+  final Value<String> title;
+  final Value<String> course;
+  final Value<DateTime> due;
+  final Value<int> priority;
+  final Value<bool> done;
+  final Value<int> rowid;
+  const TaskRowsCompanion({
+    this.title = const Value.absent(),
+    this.course = const Value.absent(),
+    this.due = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.done = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TaskRowsCompanion.insert({
+    required String title,
+    required String course,
+    required DateTime due,
+    required int priority,
+    required bool done,
+    this.rowid = const Value.absent(),
+  })  : title = Value(title),
+        course = Value(course),
+        due = Value(due),
+        priority = Value(priority),
+        done = Value(done);
+  static Insertable<TaskRow> custom({
+    Expression<String>? title,
+    Expression<String>? course,
+    Expression<DateTime>? due,
+    Expression<int>? priority,
+    Expression<bool>? done,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (title != null) 'title': title,
+      if (course != null) 'course': course,
+      if (due != null) 'due': due,
+      if (priority != null) 'priority': priority,
+      if (done != null) 'done': done,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TaskRowsCompanion copyWith(
+      {Value<String>? title,
+      Value<String>? course,
+      Value<DateTime>? due,
+      Value<int>? priority,
+      Value<bool>? done,
+      Value<int>? rowid}) {
+    return TaskRowsCompanion(
+      title: title ?? this.title,
+      course: course ?? this.course,
+      due: due ?? this.due,
+      priority: priority ?? this.priority,
+      done: done ?? this.done,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (course.present) {
+      map['course'] = Variable<String>(course.value);
+    }
+    if (due.present) {
+      map['due'] = Variable<DateTime>(due.value);
+    }
+    if (priority.present) {
+      map['priority'] = Variable<int>(priority.value);
+    }
+    if (done.present) {
+      map['done'] = Variable<bool>(done.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TaskRowsCompanion(')
+          ..write('title: $title, ')
+          ..write('course: $course, ')
+          ..write('due: $due, ')
+          ..write('priority: $priority, ')
+          ..write('done: $done, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1412,12 +1720,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GradeRowsTable gradeRows = $GradeRowsTable(this);
   late final $PlanRowsTable planRows = $PlanRowsTable(this);
   late final $TargetRowsTable targetRows = $TargetRowsTable(this);
+  late final $TaskRowsTable taskRows = $TaskRowsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [semesterRows, courseRows, prefs, gradeRows, planRows, targetRows];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+        semesterRows,
+        courseRows,
+        prefs,
+        gradeRows,
+        planRows,
+        targetRows,
+        taskRows
+      ];
 }
 
 typedef $$SemesterRowsTableCreateCompanionBuilder = SemesterRowsCompanion
@@ -2273,6 +2589,175 @@ typedef $$TargetRowsTableProcessedTableManager = ProcessedTableManager<
     (TargetRow, BaseReferences<_$AppDatabase, $TargetRowsTable, TargetRow>),
     TargetRow,
     PrefetchHooks Function()>;
+typedef $$TaskRowsTableCreateCompanionBuilder = TaskRowsCompanion Function({
+  required String title,
+  required String course,
+  required DateTime due,
+  required int priority,
+  required bool done,
+  Value<int> rowid,
+});
+typedef $$TaskRowsTableUpdateCompanionBuilder = TaskRowsCompanion Function({
+  Value<String> title,
+  Value<String> course,
+  Value<DateTime> due,
+  Value<int> priority,
+  Value<bool> done,
+  Value<int> rowid,
+});
+
+class $$TaskRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $TaskRowsTable> {
+  $$TaskRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get course => $composableBuilder(
+      column: $table.course, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get due => $composableBuilder(
+      column: $table.due, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get priority => $composableBuilder(
+      column: $table.priority, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get done => $composableBuilder(
+      column: $table.done, builder: (column) => ColumnFilters(column));
+}
+
+class $$TaskRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TaskRowsTable> {
+  $$TaskRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get course => $composableBuilder(
+      column: $table.course, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get due => $composableBuilder(
+      column: $table.due, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get priority => $composableBuilder(
+      column: $table.priority, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get done => $composableBuilder(
+      column: $table.done, builder: (column) => ColumnOrderings(column));
+}
+
+class $$TaskRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TaskRowsTable> {
+  $$TaskRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get course =>
+      $composableBuilder(column: $table.course, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get due =>
+      $composableBuilder(column: $table.due, builder: (column) => column);
+
+  GeneratedColumn<int> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => column);
+
+  GeneratedColumn<bool> get done =>
+      $composableBuilder(column: $table.done, builder: (column) => column);
+}
+
+class $$TaskRowsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $TaskRowsTable,
+    TaskRow,
+    $$TaskRowsTableFilterComposer,
+    $$TaskRowsTableOrderingComposer,
+    $$TaskRowsTableAnnotationComposer,
+    $$TaskRowsTableCreateCompanionBuilder,
+    $$TaskRowsTableUpdateCompanionBuilder,
+    (TaskRow, BaseReferences<_$AppDatabase, $TaskRowsTable, TaskRow>),
+    TaskRow,
+    PrefetchHooks Function()> {
+  $$TaskRowsTableTableManager(_$AppDatabase db, $TaskRowsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TaskRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TaskRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TaskRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> title = const Value.absent(),
+            Value<String> course = const Value.absent(),
+            Value<DateTime> due = const Value.absent(),
+            Value<int> priority = const Value.absent(),
+            Value<bool> done = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TaskRowsCompanion(
+            title: title,
+            course: course,
+            due: due,
+            priority: priority,
+            done: done,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String title,
+            required String course,
+            required DateTime due,
+            required int priority,
+            required bool done,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              TaskRowsCompanion.insert(
+            title: title,
+            course: course,
+            due: due,
+            priority: priority,
+            done: done,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$TaskRowsTable, TaskRow>(table),
+                    BaseReferences<_$AppDatabase, $TaskRowsTable, TaskRow>(
+                        db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$TaskRowsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $TaskRowsTable,
+    TaskRow,
+    $$TaskRowsTableFilterComposer,
+    $$TaskRowsTableOrderingComposer,
+    $$TaskRowsTableAnnotationComposer,
+    $$TaskRowsTableCreateCompanionBuilder,
+    $$TaskRowsTableUpdateCompanionBuilder,
+    (TaskRow, BaseReferences<_$AppDatabase, $TaskRowsTable, TaskRow>),
+    TaskRow,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2289,4 +2774,6 @@ class $AppDatabaseManager {
       $$PlanRowsTableTableManager(_db, _db.planRows);
   $$TargetRowsTableTableManager get targetRows =>
       $$TargetRowsTableTableManager(_db, _db.targetRows);
+  $$TaskRowsTableTableManager get taskRows =>
+      $$TaskRowsTableTableManager(_db, _db.taskRows);
 }

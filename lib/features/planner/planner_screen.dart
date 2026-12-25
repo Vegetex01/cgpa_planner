@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../calculator/application/records.dart';
 import 'plan.dart';
 import 'predict_screen.dart';
+import '../tasks/tasks_screen.dart';
 
 class PlannerScreen extends ConsumerStatefulWidget {
   const PlannerScreen({super.key});
@@ -82,6 +83,11 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
           onPressed: () => Navigator.push(
               context, MaterialPageRoute(builder: (_) => const PredictScreen())),
           child: const Text('Predict'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const TasksScreen())),
+          child: const Text('Tasks'),
         ),
       ]),
       floatingActionButton: FloatingActionButton.extended(

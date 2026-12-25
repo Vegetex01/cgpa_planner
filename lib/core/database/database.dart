@@ -4,7 +4,18 @@ import '../../features/calculator/domain/gpa.dart';
 
 import '../../features/planner/plan.dart';
 
+import '../../features/tasks/task.dart';
+
 part 'database.g.dart';
+
+@DataClassName('TaskRow')
+class TaskRows extends Table {
+  TextColumn get title => text()();
+  TextColumn get course => text()();
+  DateTimeColumn get due => dateTime()();
+  IntColumn get priority => integer()();
+  BoolColumn get done => boolean()();
+}
 
 @DataClassName('PlanRow')
 class PlanRows extends Table {
@@ -56,7 +67,7 @@ class GradeRows extends Table {
   RealColumn get points => real()();
 }
 
-@DriftDatabase(tables: [SemesterRows, CourseRows, Prefs, GradeRows, PlanRows, TargetRows])
+@DriftDatabase(tables: [SemesterRows, CourseRows, Prefs, GradeRows, PlanRows, TargetRows, TaskRows])
 class AppDatabase extends _$AppDatabase {
   AppDatabase()
       : super(driftDatabase(
@@ -68,7 +79,7 @@ class AppDatabase extends _$AppDatabase {
         ));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -79,8 +90,22 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(planRows);
             await m.createTable(targetRows);
           }
+          if (from < 5) await m.createTable(taskRows);
         },
       );
+
+  Future<List<StudyTask>> loadTasks() async => [
+        for (final r in await select(taskRows).get())
+          StudyTask(r.title, r.course, r.due, r.priority, r.done),
+      ];
+
+  Future<void> saveTasks(List<StudyTask> tasks) => transaction(() async {
+        await delete(taskRows).go();
+        for (final t in tasks) {
+          await into(taskRows).insert(TaskRowsCompanion.insert(
+              title: t.title, course: t.course, due: t.due, priority: t.priority, done: t.done));
+        }
+      });
 
   Future<Plan> loadPlan() async {
     final rows = await select(planRows).get();
